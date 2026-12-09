@@ -1,16 +1,17 @@
 package com.vwsdigital.chunkregen;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
@@ -32,10 +33,10 @@ public final class RegenCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(literal("regen")
-			.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.executes(ctx -> request(ctx, 0))
-			.then(argument("radius", IntegerArgumentType.integer(0, MAX_RADIUS))
-				.executes(ctx -> request(ctx, IntegerArgumentType.getInteger(ctx, "radius"))))
+			.then(argument("radius", IntegerArgument.integer(0, MAX_RADIUS))
+				.executes(ctx -> request(ctx, IntegerArgument.getInteger(ctx, "radius"))))
 			.then(literal("confirm").executes(RegenCommand::confirm))
 			.then(literal("cancel").executes(RegenCommand::cancel))
 			.then(literal("status").executes(RegenCommand::status))

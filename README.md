@@ -1,9 +1,9 @@
-# Chunk Regen (Fabric, server-side) — Minecraft 26.3
+# Chunk Regen (Fabric, server-side) — Minecraft 26.4
 
 `/regen` deletes chunks from the world's region files so the normal world generator recreates them from the seed —
 floor to ceiling. Typical use: repairing a griefed Nether ceiling (bedrock comes back at Y 123–127 with netherrack below).
 
-- Mod id: `chunk-regen` · Version 1.1.0+26.3-fabric · Minecraft 26.3 · Fabric Loader ≥ 0.19.5 · Fabric API 0.161.0+26.3 · Java 25+
+- Mod id: `chunk-regen` · Version 1.1.0+26.4-fabric · Minecraft 26.4 · Fabric Loader ≥ 0.20.1 · Fabric API 0.169.3+26.4 · Java 25+
 - Server-only (`"environment": "server"`). License: CC0-1.0. Author: VWS Digital.
 
 ## Commands (op-only, permission level 2)
